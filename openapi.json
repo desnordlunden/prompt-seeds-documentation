@@ -1,0 +1,702 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Prompt Seeds",
+    "version": "1.0.0",
+    "description": "Hand-curated creative ingredients for AI prompts, stories, images and games: dynamics, motifs, moods and color palettes. Each result from /v1/draw contains values that belong together. AI endpoints (character, location, monster and transition) require an AI-enabled plan. Access through the RapidAPI gateway; see README for authentication."
+  },
+  "tags": [
+    {
+      "name": "Draw",
+      "description": "Curated values, no AI"
+    },
+    {
+      "name": "AI",
+      "description": "Generated with AI from curated values (AI plan only)"
+    }
+  ],
+  "paths": {
+    "/v1/draw": {
+      "get": {
+        "tags": [
+          "Draw"
+        ],
+        "operationId": "draw",
+        "summary": "Complete, coherent creative results",
+        "description": "Returns 1–10 complete results. Every result contains dynamics, motifs, mood and palette values from the same source row.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "$ref": "#/components/parameters/category"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Complete creative results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "results"
+                  ],
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DrawResult"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "results": [
+                    {
+                      "dynamics": "confidence, charisma, creative leadership",
+                      "motifs": "owl on a branch, dark trunks, pale light shafts",
+                      "mood": "hopeful, luminous",
+                      "palette": {
+                        "colors": [
+                          "midnight blue",
+                          "black",
+                          "indigo",
+                          "teal",
+                          "pale gold"
+                        ],
+                        "accent": "yellow"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/dynamics": {
+      "get": {
+        "tags": [
+          "Draw"
+        ],
+        "operationId": "dynamics",
+        "summary": "Dynamics: forces and tensions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/count"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "1–10 dynamics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dynamics": {
+                      "$ref": "#/components/schemas/Strings"
+                    }
+                  }
+                },
+                "example": {
+                  "dynamics": [
+                    "mutual attraction, partnership, shared feelings",
+                    "restriction, stalemate, self-imposed limits"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/motifs": {
+      "get": {
+        "tags": [
+          "Draw"
+        ],
+        "operationId": "motifs",
+        "summary": "Motifs: visual scenes and subjects",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "$ref": "#/components/parameters/category"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "1–10 motifs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "motifs": {
+                      "$ref": "#/components/schemas/Strings"
+                    }
+                  }
+                },
+                "example": {
+                  "motifs": [
+                    "owl on a branch, dark trunks, pale light shafts",
+                    "sunlit meadow, stream or river, clouds, white owl, flowering banks"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/mood": {
+      "get": {
+        "tags": [
+          "Draw"
+        ],
+        "operationId": "mood",
+        "summary": "Mood: emotional tone",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/count"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "1–10 moods",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mood": {
+                      "$ref": "#/components/schemas/Strings"
+                    }
+                  }
+                },
+                "example": {
+                  "mood": [
+                    "alert, tense",
+                    "hopeful, playful",
+                    "fluid, dreamy"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/palette": {
+      "get": {
+        "tags": [
+          "Draw"
+        ],
+        "operationId": "palette",
+        "summary": "Palette: colors and an accent color",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/count"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "1–10 palettes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "palette": {
+                      "$ref": "#/components/schemas/Palettes"
+                    }
+                  }
+                },
+                "example": {
+                  "palette": [
+                    {
+                      "colors": [
+                        "black",
+                        "ember orange",
+                        "gold",
+                        "smoke gray",
+                        "teal"
+                      ],
+                      "accent": "ember orange"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/motifs/categories": {
+      "get": {
+        "tags": [
+          "Draw"
+        ],
+        "operationId": "categories",
+        "summary": "Available themes for motifs",
+        "description": "The themes that can be used in the 'category' parameter.",
+        "responses": {
+          "200": {
+            "description": "Themes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "categories": [
+                    "animals",
+                    "nature",
+                    "people",
+                    "surreal",
+                    "unpleasant"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/transition": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "transition",
+        "summary": "A gradual transition between two values (AI plan)",
+        "description": "The first and last steps are neighbouring source values; the generated steps between them move gradually from the first to the last.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "description": "Which type to make a transition of",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "dynamics",
+                "motifs",
+                "mood",
+                "palette"
+              ]
+            },
+            "example": "mood"
+          },
+          {
+            "name": "steps",
+            "in": "query",
+            "required": false,
+            "description": "Number of steps, start and end included",
+            "schema": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 10,
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The steps, under the type's name",
+            "content": {
+              "application/json": {
+                "example": {
+                  "mood": [
+                    "bored, introspective",
+                    "listless, wistful",
+                    "reserved, sociable",
+                    "cheerful, reflective",
+                    "joyful, convivial"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/AiUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/ai/character": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "character",
+        "summary": "A character's first impression (AI plan)",
+        "description": "One rough sentence to use in your own prompt, built from two corresponding dynamics and mood values. The character's gender is never set.",
+        "parameters": [
+          {
+            "name": "aspect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "overall",
+                "clothes",
+                "face"
+              ],
+              "default": "overall"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/color"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One sentence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "character": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "character": "Rust field jacket half-zipped over a cream tee, pale-blue scarf knotted as a sash, terracotta bandana on wrist, olive cargo trousers cuffed and scuffed, brown boots."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/AiUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/ai/location": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "location",
+        "summary": "A location's first impression (AI plan)",
+        "description": "One rough sentence to use in your own prompt, built from two corresponding dynamics, mood and motif values.",
+        "parameters": [
+          {
+            "name": "aspect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "overall",
+                "light",
+                "details"
+              ],
+              "default": "overall"
+            }
+          },
+          {
+            "name": "space",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "indoor",
+                "outdoor"
+              ],
+              "default": "indoor"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "overground",
+                "underground"
+              ],
+              "default": "overground"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/color"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One sentence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "location": "Late-afternoon pale-gold sun slants through mint-green mist over sea and shore; slate clouds hang low, ivory-salted air cool and tenderly withdrawn."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/AiUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/ai/monster": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "monster",
+        "summary": "A monster's first impression (AI plan)",
+        "description": "One rough sentence to use in your own prompt, built from two corresponding dynamics and mood values.",
+        "parameters": [
+          {
+            "name": "aspect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "overall",
+                "body",
+                "face"
+              ],
+              "default": "overall"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/color"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One sentence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "monster": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "monster": "Low, domed carapace the size of a harvest wagon, broad and squat, layered cream-to-ochre scales and sepia fur seams, pale-gold keels, rust-specked tan pads, three steady stone-brown legs."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "502": {
+            "$ref": "#/components/responses/AiUnavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "count": {
+        "name": "count",
+        "in": "query",
+        "required": false,
+        "description": "How many values",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 1
+        }
+      },
+      "category": {
+        "name": "category",
+        "in": "query",
+        "required": false,
+        "description": "Restrict source material to one or more comma-separated themes: nature, people, surreal, animals or unpleasant.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "nature,surreal"
+      },
+      "color": {
+        "name": "color",
+        "in": "query",
+        "required": false,
+        "description": "Include colors from the corresponding source values",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        }
+      }
+    },
+    "schemas": {
+      "Strings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "DrawResult": {
+        "type": "object",
+        "required": [
+          "dynamics",
+          "motifs",
+          "mood",
+          "palette"
+        ],
+        "properties": {
+          "dynamics": {
+            "type": "string"
+          },
+          "motifs": {
+            "type": "string"
+          },
+          "mood": {
+            "type": "string"
+          },
+          "palette": {
+            "type": "object",
+            "required": [
+              "colors",
+              "accent"
+            ],
+            "properties": {
+              "colors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "accent": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Palettes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "accent": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is wrong",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "invalid_parameter",
+                "message": "'count' must be between 1 and 10."
+              }
+            }
+          }
+        }
+      },
+      "AiUnavailable": {
+        "description": "The AI service did not answer; try again",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "ai_unavailable",
+                "message": "The AI service did not answer. Try again."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
